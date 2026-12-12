@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>売上別添削会まとめ｜2026.12.12【0〜10万円クラス】</title>
+<style>
+  :root{
+    --bg:#fbf6f3;
+    --card:#ffffff;
+    --ink:#3a2e2c;
+    --sub:#7c6d69;
+    --pink:#e0879a;
+    --pink-soft:#faeaee;
+    --green:#5fa88a;
+    --green-soft:#e7f4ee;
+    --amber:#e0a044;
+    --amber-soft:#fdf1e0;
+    --blue:#6f93c9;
+    --blue-soft:#eaf1fb;
+    --line:#ece1de;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Sans","Yu Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.8;
+  }
+  a{color:inherit;}
+
+  .hero{
+    background:linear-gradient(135deg,#f3d9de 0%,#f8ece7 55%,#eef0f6 100%);
+    padding:60px 24px 44px;
+    text-align:center;
+  }
+  .hero .date{
+    letter-spacing:.08em;
+    font-size:13px;
+    color:var(--sub);
+    margin-bottom:12px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px);
+    margin:0 0 14px;
+    line-height:1.5;
+  }
+  .hero p.lead{
+    max-width:620px;
+    margin:0 auto;
+    color:var(--sub);
+    font-size:14.5px;
+  }
+  .hero .chips{
+    margin-top:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+  }
+  .chip{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:13px;
+    color:var(--ink);
+  }
+
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    padding:16px 12px;
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    font-size:13.5px;
+    flex-wrap:wrap;
+    z-index:10;
+  }
+  nav a{
+    text-decoration:none;
+    color:var(--sub);
+    padding:4px 2px;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  nav a:hover{border-bottom-color:var(--pink);color:var(--ink);}
+
+  section{
+    max-width:880px;
+    margin:0 auto;
+    padding:52px 24px;
+  }
+  section + section{border-top:1px solid var(--line);}
+  .eyebrow{
+    font-size:13px;
+    color:var(--pink);
+    letter-spacing:.1em;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  h2{font-size:23px;margin:0 0 26px;}
+
+  /* 共通ポイント */
+  .point-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+  }
+  .point-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+  }
+  .point-card .emoji{font-size:26px;margin-bottom:8px;display:block;}
+  .point-card h3{margin:0 0 6px;font-size:15px;}
+  .point-card p{margin:0;color:var(--sub);font-size:13.5px;}
+
+  /* タイムライン */
+  .timeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:28px 0 0;
+    justify-content:center;
+  }
+  .timeline .step{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:13px;
+    text-align:center;
+    min-width:96px;
+  }
+  .timeline .step .n{color:var(--pink);font-weight:700;font-size:12px;}
+  .timeline .arrow{align-self:center;color:var(--sub);font-size:16px;}
+
+  /* 相談者カード */
+  .person{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:0;
+    margin-bottom:28px;
+    overflow:hidden;
+  }
+  .person-head{
+    padding:22px 26px 18px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .person-head .name{
+    font-size:12.5px;
+    color:var(--sub);
+    margin-bottom:4px;
+  }
+  .person-head h3{
+    margin:0;
+    font-size:19px;
+  }
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--blue-soft);
+    color:var(--blue);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .person-body{padding:20px 26px 26px;}
+  .theme{
+    font-size:14px;
+    color:var(--sub);
+    background:#faf5f2;
+    border-left:3px solid var(--pink);
+    padding:10px 14px;
+    border-radius:6px;
+    margin-bottom:20px;
+  }
+  .gp-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  @media (max-width:640px){
+    .gp-grid{grid-template-columns:1fr;}
+  }
+  .gp-box{
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .gp-box.good{background:var(--green-soft);}
+  .gp-box.improve{background:var(--amber-soft);}
+  .gp-box .label{
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .gp-box.good .label{color:var(--green);}
+  .gp-box.improve .label{color:var(--amber);}
+  .gp-box ul{margin:0;padding-left:18px;font-size:13.5px;}
+  .gp-box li{margin-bottom:6px;}
+
+  .next-action{
+    background:var(--pink-soft);
+    border-radius:12px;
+    padding:14px 18px;
+    font-size:13.5px;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .next-action .tag{
+    flex:0 0 auto;
+    font-size:13px;
+    font-weight:700;
+    color:var(--pink);
+    white-space:nowrap;
+  }
+
+  /* チェックリスト */
+  .checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+  .checklist li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    font-size:14px;
+  }
+  .checklist .box{
+    flex:0 0 auto;
+    width:18px;height:18px;
+    border-radius:5px;
+    border:2px solid var(--pink);
+    margin-top:2px;
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 24px 56px;
+    font-size:12.5px;
+    color:var(--sub);
+  }
+
+  /* しほコメント吹き出し */
+  .shiho-comment{display:flex;gap:14px;align-items:flex-start;margin:0 0 26px;}
+  .shiho-icon{flex:0 0 auto;width:64px;height:64px;border-radius:50%;background:var(--pink-soft);border:2px solid #f3d9de;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .shiho-icon svg{width:56px;height:56px;}
+  .shiho-bubble{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14.5px;flex:1;}
+  .shiho-bubble::before{content:"";position:absolute;left:-8px;top:22px;width:14px;height:14px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);}
+  .shiho-name{display:block;font-size:12px;color:var(--pink);font-weight:700;margin-bottom:4px;}
+  .shiho-bubble p{margin:0;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="date">2026.12.12（土）22:00〜23:30 開催</div>
+<h1>売上別添削会まとめ 📝<br></h1>
+<p class="lead">今年最後の売上別添削会。開始前の雑談（約10分）、5名の添削、そして終了後の補足トーク「ブランドの作家キャラクターをプロデュースする」（約20分）までをまとめました。</p>
+<div class="chips">
+<span class="chip">相談者 5名</span>
+<span class="chip">前半：雑談</span>
+<span class="chip">後半：キャラクタープロデュースの話</span>
+</div>
+</div>
+
+<nav>
+<a href="#chat1">前半の雑談</a>
+<a href="#main">本編・添削</a>
+<a href="#chat2">後半の補足</a>
+<a href="#points">共通ポイント</a>
+</nav>
+
+<div style="max-width:880px;margin:0 auto;padding:36px 24px 0;"><div class="shiho-comment"><div class="shiho-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 2.5 C13.5 2.5 8.8 10 9.2 16.8 C7.6 19.8 9.6 22.3 8.7 25.3 C7.5 28.6 9.9 30.7 9.1 33.9 C8.3 37.1 10.9 38.7 10.5 41.9 C10.2 44.6 13.1 46 15.6 45.2 L32.4 45.2 C34.9 46 37.8 44.6 37.5 41.9 C37.1 38.7 39.7 37.1 38.9 33.9 C38.1 30.7 40.5 28.6 39.3 25.3 C38.4 22.3 40.4 19.8 38.8 16.8 C39.2 10 34.5 2.5 24 2.5Z" fill="#3a2f2a"/><path d="M10 18 C8.6 23 11.5 26 10.2 31 C9 35.8 11.8 38.6 11 43.5 L17.5 44.2 C16.9 39 18.6 35.8 17.3 31.2 C16.1 26.4 18.3 22.6 17.2 18.6 Z" fill="#f2789c"/><path d="M38 18 C39.4 23 36.5 26 37.8 31 C39 35.8 36.2 38.6 37 43.5 L30.5 44.2 C31.1 39 29.4 35.8 30.7 31.2 C31.9 26.4 29.7 22.6 30.8 18.6 Z" fill="#f2789c"/><circle cx="24" cy="27" r="12.5" fill="#ffe3c9"/><path d="M11.3 24.2 L11.3 19.5 A12.7 12.7 0 0 1 36.7 19.5 L36.7 24.2 Z" fill="#3a2f2a"/><ellipse cx="14.8" cy="32" rx="2.4" ry="1.4" fill="#ffb3a0" opacity=".65"/><ellipse cx="33.2" cy="32" rx="2.4" ry="1.4" fill="#ffb3a0" opacity=".65"/><circle cx="18" cy="28" r="1.6" fill="#3a3630"/><circle cx="30" cy="28" r="1.6" fill="#3a3630"/><path d="M21.5 33.8 q2.5 2 5 0" stroke="#c96f4a" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="rgba(255,255,255,.16)" stroke="#3a3630" stroke-width="1.7"><circle cx="18" cy="28" r="5.4"/><circle cx="30" cy="28" r="5.4"/></g><path d="M23.2 27.6 H24.8 M12.6 27.2 L9.8 25.8 M35.4 27.2 L38.2 25.8" stroke="#3a3630" stroke-width="1.7" fill="none"/></svg></div><div class="shiho-bubble"><span class="shiho-name">しほ</span><p>今年最後の売上別添削会でした🐂<br>開始前の雑談も、終了後の補足トークも全部まとめてあるので、来れなかった人もぜひ読んでみてください。</p></div></div></div>
+
+<section id="chat1">
+<div class="eyebrow">OPENING TALK</div>
+<h2>前半の雑談（21:50〜22:00）</h2>
+<div class="point-grid">
+<div class="point-card">
+<span class="emoji">📝</span>
+<h3>頭の中を裏紙に全部出す</h3>
+<p>ジャーナリングを始めて気づいたこと。タスク中にも「あれやらなきゃ」が浮かんで同時進行してしまう。裏紙に全部書き出して「今やるもの／明日でいいもの」に振り分けると、頭の中が見えるようになった。</p>
+</div>
+<div class="point-card">
+<span class="emoji">🗓️</span>
+<h3>来年の年間計画が決められない</h3>
+<p>来年前半までの販売会日程は出ているが、その先が決められていない。はなさんの授業「2027年の年間計画を作る」をもう一度見ながらやらないと。過去に売れたもの（誕生石シリーズなど）を年間に配置する、という手順を飛ばしているから決めづらいのかもしれない、という気づき。</p>
+</div>
+<div class="point-card">
+<span class="emoji">🧩</span>
+<h3>シリーズ・コレクションで横展開</h3>
+<p>単体の商品で見るのではなく、シリーズものや季節のコレクション（鉱物シリーズ、ウィンターコレクションのようなライン）で物語をつなげていく方が、ファンが付いた商品の次につながる。商品数が少ない場合は、単価の高いものや新しいカテゴリへの挑戦も選択肢。</p>
+</div>
+</div>
+</section>
+
+<section id="main">
+<div class="eyebrow">MAIN SESSION</div>
+<h2>本編・添削（5名）</h2>
+
+<div class="person">
+<div class="person-head">
+<div>
+<div class="name">相談者1｜miyuki（Solvé）</div>
+<h3>新色と新作リング、同時並行の訴求をどう分けるか</h3>
+</div>
+<span class="status-badge">1ヶ月シート／中の人の出し方</span>
+</div>
+<div class="person-body">
+<div class="theme">12月の販売会で年内終了。1月は2回販売会（1/9にイヤーカフの新色、1/11に一周年記念、1/23〜24にリング発売予定）。新色はお客様に色を選んでもらう参加型、リングは号数の匂わせもしたい。同時並行だとぎゅうぎゅうになりそうで、1ヶ月シートの流れがこれでいいか相談。あわせて「中の人」の日常の出し方も分からない。</div>
+<div class="gp-grid">
+<div class="gp-box good">
+<div class="label">🌱 現状・良かった点</div>
+<ul>
+<li>お客様に色を選んでもらって一緒に作る参加型の企画は良い</li>
+<li>販売会を隔週で回すスピード感で、リアルタイムに伝えていける</li>
+</ul>
+</div>
+<div class="gp-box improve">
+<div class="label">💡 アドバイス</div>
+<ul>
+<li>新色とリングを同時並行で訴求すると、自分もお客様もぐちゃぐちゃになる。物語を順番に分ける</li>
+<li>流れの例：まず「来月一周年、新しい商品を試作中」とだけ出して一旦フェードアウト → 新色の話に移行（投票で一緒に作る物語）→ 1/9販売会 → 販売終了後に一周年としてリングをお披露目 → 1/23販売会へ</li>
+<li>途中で「そういえば覚えてる？」と進捗をチラッと挟む程度でOK</li>
+<li>ハイライトを「新色」「新作◯日」のように分けて残すと、過去のストーリーを追える</li>
+<li>中の人の出し方は、まずブランドの中の作家キャラクターを決めることが先（後半の補足トーク参照）</li>
+<li>ファン化に寄せるなら、ブランドを始めた理由など物語チックなリールを増やす</li>
+</ul>
+</div>
+</div>
+<div class="next-action"><span class="tag">次にやること</span><span>1ヶ月シートを「物語を分ける」流れに見直す。キャラクター設定を書き出して次回持ってくる。</span></div>
+</div>
+</div>
+
+<div class="person">
+<div class="person-head">
+<div>
+<div class="name">相談者2｜ななこ（Thistle Topaz）</div>
+<h3>価格は適正か／継続購入につながらない</h3>
+</div>
+<span class="status-badge">天然石ブレスレット</span>
+</div>
+<div class="person-body">
+<div class="theme">作品を2,000〜4,000円で販売中。価格が適正か、値上げしていいか悩んでいる。先月初めての販売会で1件、今月も1件売れたが、その後の継続購入につながらない。新商品（イヤリング・ネックレス）や、亡くなったペットの「うちの子ブレスレット」も考えている。ショップ閲覧は12/11が合計57、今日は16程度。</div>
+<div class="gp-grid">
+<div class="gp-box good">
+<div class="label">🌱 現状・良かった点</div>
+<ul>
+<li>販売会で毎月1件ずつ売れている</li>
+<li>はなさんの添削アドバイスを改めて見直し、過去の添削会も見直している</li>
+</ul>
+</div>
+<div class="gp-box improve">
+<div class="label">💡 アドバイス</div>
+<ul>
+<li>価格の適正は価値観では測れない。ショップ訪問者数と購入率で判断する</li>
+<li>今は母数が少ないので、今すぐ値上げの話ではない。値下げもしない。その価格の価値を理解して買ってくれる人を増やす発信が大事</li>
+<li>リピートの前に母数を増やす。50人来て1人買うなら、100人にすれば2人買う計算</li>
+<li>知られていないのは存在していないのと同じ。リール・ストーリーで認知を取るのが最優先</li>
+<li>うちの子ブレスレットはあり。ただしやるなら専門性を高めてそれだけを扱う形が分かりやすい（毛・骨などをレジン等でチャームにしてセット販売など）。権利関係はよく調べること</li>
+</ul>
+</div>
+</div>
+<div class="next-action"><span class="tag">次にやること</span><span>認知を取る発信を増やしてショップ訪問の母数を増やす。うちの子ブレスレットは特化の形で検討する。</span></div>
+</div>
+</div>
+
+<div class="person">
+<div class="person-head">
+<div>
+<div class="name">相談者3｜myun._Yuka</div>
+<h3>巻き込みの流れと、ストーリーズのデザイン</h3>
+</div>
+<span class="status-badge">1ヶ月シート／ストーリーズ</span>
+</div>
+<div class="person-body">
+<div class="theme">1ヶ月シートのリール台本と、販売会に向けたストーリーズの流れが「お客様を巻き込んで盛り上げる形」になっているか。あわせてストーリーズの文字の大きさ・配置が見やすいか相談。</div>
+<div class="gp-grid">
+<div class="gp-box good">
+<div class="label">🌱 現状・良かった点</div>
+<ul>
+<li>「年内最後はみんなと一緒に決めたストラップ」の一文がすごく良い</li>
+<li>ストーリーズはすごく良くなっている。線の引き方、太文字・細文字の使い分けもできている</li>
+</ul>
+</div>
+<div class="gp-box improve">
+<div class="label">💡 アドバイス</div>
+<ul>
+<li>巻き込むなら「みんなと一緒に作った」というワードをもっと至る所に散りばめる（リール冒頭「皆さんと一緒に作ったストラップが完成しました」など）</li>
+<li>ファン化には自分の感情・想い・考え方をもっと出す。「どの色も可愛い」ではなく「私はこれとこれが可愛いと思うけど、みなさんは？」と自分の意見を先に出す</li>
+<li>リールは具体的なエピソードを大げさなくらい具体的に（レジでバッグをガサガサ探した実体験、ライブのグッズ列など）。商品の良さと「こういう人なんだ」が伝わる</li>
+<li>自信がないなら、ストーリーズは1枚1枚はなさんに見てもらってから出す（しほもそうしていた）</li>
+<li>デザインは、写真で一番目が行く場所に文字を置く。商品と文字が被ってもよい。読みにくい所は露出を下げて暗くして白文字を入れると、写真はクリアなまま文字が読める</li>
+<li>まず「写真を見せたいのか、文字を見せたいのか」を区別してから配置を決める</li>
+</ul>
+</div>
+</div>
+<div class="next-action"><span class="tag">次にやること</span><span>巻き込みワードと自分の意見・エピソードを増やす。文字は視線の先に置く。</span></div>
+</div>
+</div>
+
+<div class="person">
+<div class="person-head">
+<div>
+<div class="name">相談者4｜@shiho_monange</div>
+<h3>見られているのに購入につながらない</h3>
+</div>
+<span class="status-badge">販売会中・明日が最終日</span>
+</div>
+<div class="person-body">
+<div class="theme">販売会中（明日が最終日）だが購入につながらない。フォロワーは約20人増え、保存率も上がっているのに、何が足りないか分からない。1日目はPV142、閲覧総数1,792、購入0。</div>
+<div class="gp-grid">
+<div class="gp-box good">
+<div class="label">🌱 現状・良かった点</div>
+<ul>
+<li>リールを上げるようになってフォロワーが約20人増えた</li>
+<li>保存率も上がってきている。ショップには人が入ってきている</li>
+</ul>
+</div>
+<div class="gp-box improve">
+<div class="label">💡 アドバイス</div>
+<ul>
+<li>フォローしてすぐ買うとは限らない。購入まで時間はかかる</li>
+<li>足りないのは「今買う理由」。限定何点・残り何点かの数字を出していないと「いつでも買える」雰囲気になってしまう</li>
+<li>商品名の頭にと付け、商品説明文にも書く</li>
+<li>ストーリーズで「あと何点です」「この販売会を逃したらもう買えない」「後悔ないように」と出してリンクを貼るのは必須</li>
+</ul>
+</div>
+</div>
+<div class="next-action"><span class="tag">次にやること</span><span>明日の最終日に向けて、今すぐ枠数・残り点数を商品ページとストーリーズに出す。</span></div>
+</div>
+</div>
+
+<div class="person">
+<div class="person-head">
+<div>
+<div class="name">相談者5｜N（wit.ネイルチップ）</div>
+<h3>世界観は伝わっているか／購入につながらない</h3>
+</div>
+<span class="status-badge">ネイルチップ</span>
+</div>
+<div class="person-body">
+<div class="theme">コンセプトは「シンプルだけじゃ物足りない、一癖欲しい」。ターゲットは35〜45歳女性で、共通要素はぷっくり立体感のあるアイシング。リールの世界観が伝わっているか客観的に見れなくなっている。フォロワーは約50人増えたが購入につながらない。ショップ訪問は昨日70、今日124。ストーリー閲覧約50（閲覧率約20%）、リンクタップ約40。</div>
+<div class="gp-grid">
+<div class="gp-box good">
+<div class="label">🌱 現状・良かった点</div>
+<ul>
+<li>ストーリー閲覧率約20%は悪くない（30%を目指したい）</li>
+<li>ストーリーのリンクタップ約40も悪くない。流れてはいる</li>
+</ul>
+</div>
+<div class="gp-box improve">
+<div class="label">💡 アドバイス</div>
+<ul>
+<li>正直に言うと、アイシングはどのブランドでも取り入れられる技法で、このままだと埋もれる。「このブランドだよね」と分かる何か、ブランドならではの特徴が欲しい。色の統一も一案</li>
+<li>「服はシンプルだけど、ネイルで普段取り入れない色・柄を取り入れる」というコンセプト自体が伝わっていない。コンセプトの文章を作り変える必要がある</li>
+<li>購入リンクは1つに絞る（BASE／PayID／minneの並行は、どう流したいかで決める）</li>
+<li>足りないのは販売会の存在と購入導線の訴求。リールの最後に「今日から販売会」「プロフィールのリンクから購入できます」を入れる（キャプションだけでなくリール本編にも）</li>
+<li>何点限定・ラストオーダーなど「今買う理由」をショップページにも出す</li>
+</ul>
+</div>
+</div>
+<div class="next-action"><span class="tag">次にやること</span><span>明日が最終日なので、残り点数＋リンクのストーリーズを出して走り切る。次の販売会までの1ヶ月シートと訴求の仕方を次回添削で見る。コンセプト文とブランドの特徴づくりも進める。</span></div>
+</div>
+</div>
+</section>
+
+<section id="chat2">
+<div class="eyebrow">AFTER TALK</div>
+<h2>後半の補足（23:07〜）「ブランドの作家キャラクターをプロデュースする」</h2>
+<div class="shiho-comment"><div class="shiho-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 2.5 C13.5 2.5 8.8 10 9.2 16.8 C7.6 19.8 9.6 22.3 8.7 25.3 C7.5 28.6 9.9 30.7 9.1 33.9 C8.3 37.1 10.9 38.7 10.5 41.9 C10.2 44.6 13.1 46 15.6 45.2 L32.4 45.2 C34.9 46 37.8 44.6 37.5 41.9 C37.1 38.7 39.7 37.1 38.9 33.9 C38.1 30.7 40.5 28.6 39.3 25.3 C38.4 22.3 40.4 19.8 38.8 16.8 C39.2 10 34.5 2.5 24 2.5Z" fill="#3a2f2a"/><path d="M10 18 C8.6 23 11.5 26 10.2 31 C9 35.8 11.8 38.6 11 43.5 L17.5 44.2 C16.9 39 18.6 35.8 17.3 31.2 C16.1 26.4 18.3 22.6 17.2 18.6 Z" fill="#f2789c"/><path d="M38 18 C39.4 23 36.5 26 37.8 31 C39 35.8 36.2 38.6 37 43.5 L30.5 44.2 C31.1 39 29.4 35.8 30.7 31.2 C31.9 26.4 29.7 22.6 30.8 18.6 Z" fill="#f2789c"/><circle cx="24" cy="27" r="12.5" fill="#ffe3c9"/><path d="M11.3 24.2 L11.3 19.5 A12.7 12.7 0 0 1 36.7 19.5 L36.7 24.2 Z" fill="#3a2f2a"/><ellipse cx="14.8" cy="32" rx="2.4" ry="1.4" fill="#ffb3a0" opacity=".65"/><ellipse cx="33.2" cy="32" rx="2.4" ry="1.4" fill="#ffb3a0" opacity=".65"/><circle cx="18" cy="28" r="1.6" fill="#3a3630"/><circle cx="30" cy="28" r="1.6" fill="#3a3630"/><path d="M21.5 33.8 q2.5 2 5 0" stroke="#c96f4a" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="rgba(255,255,255,.16)" stroke="#3a3630" stroke-width="1.7"><circle cx="18" cy="28" r="5.4"/><circle cx="30" cy="28" r="5.4"/></g><path d="M23.2 27.6 H24.8 M12.6 27.2 L9.8 25.8 M35.4 27.2 L38.2 25.8" stroke="#3a3630" stroke-width="1.7" fill="none"/></svg></div><div class="shiho-bubble"><span class="shiho-name">しほ</span><p>ファン化で悩んだら、まず「ブランドの中の作家キャラクター」を決めてみてください。<br>自分はプロデューサー、という感覚です🐂</p></div></div>
+<div class="point-grid">
+<div class="point-card">
+<span class="emoji">🎭</span>
+<h3>キャラクターは画面上で作れる</h3>
+<p>ありのままの自分を出してファン化するのも一つの戦略。でも顔出ししたくない人もいる。作家としてのキャラクターは画面上でいくらでも作れる。ファン化が難しいとき、まず決めるのは素材や文章ではなく「どういうキャラクターとしてお客様に見てもらいたいか」。それが決まらないと、写真の撮り方も文章も決められない。</p>
+</div>
+<div class="point-card">
+<span class="emoji">🎬</span>
+<h3>自分はプロデューサー</h3>
+<p>ブランドの作家に「あなたはこういう性格で、こういう言い回しをして、こういう身振り手振りをしてください」と指示するイメージ。理想の像はPinterestで探してコラージュしたり、憧れの有名人・YouTuber・身近な人の良いところを組み合わせて「人の取扱説明書」を作ってもいい。芸能人もテレビの前の自分を事務所やマネージャーなどがプロデュースしている。</p>
+</div>
+<div class="point-card">
+<span class="emoji">🦢</span>
+<h3>MYROの中のしほの場合</h3>
+<p>本来のしほはINTJで、一人の方が力を発揮できるタイプ。大人数の前では小さくなってしまう。MYROの中のしほはもの静かで距離のあるイメージで作っていた。1年前は絵文字も使わず明朝体ばかりで冷たい印象だったが、制作の苦労やブランドの物語を伝えるときに表現しやすいよう、少しフランクに寄せて絵文字も使うように意図的に変えた。決めたものがずっと続かなくてもいいが、統一感は大事。</p>
+</div>
+<div class="point-card">
+<span class="emoji">🔍</span>
+<h3>E型のイメージ作りと、リールの見方</h3>
+<p>外向型のイメージを作るなら、E型の人のYouTubeを見て振る舞い・発言・企画を研究する。身近に社交的な人を置いて考えを聞くのもいい。リールの分析はコマ送りレベルで見る（作業部屋に一瞬映るフィギュアまで気づかれた話）。画面録画して写真アプリでコマ送りのように確認し、画角から何から真似ることが大事。</p>
+</div>
+</div>
+<p style="color:var(--sub);font-size:14px;margin-top:24px;">締めは今年最後の売上別添削会の終了挨拶。12/28に月報会、12/30に三人で話す会があるので「良いお年を」はまだ早い、という話で終わりました。</p>
+</section>
+
+<section id="points">
+<div class="eyebrow">COMMON POINTS</div>
+<h2>今回の共通ポイント</h2>
+<ul class="checklist">
+<li><span class="box"></span><span><strong>「今買う理由」を数字で出す。</strong>限定何点・残り何点かを見せないと「いつでも買える」雰囲気になる（shiho_monangeさん、Nさん共通）。</span></li>
+<li><span class="box"></span><span><strong>順番は「母数を増やす（認知）→購入率を見る→ファン化」。</strong>母数が少ないうちは、値上げやリピートの議論より認知を取ることが先。</span></li>
+<li><span class="box"></span><span><strong>巻き込みはワードとして散りばめる。</strong>「みんなと一緒に作った」を繰り返し出し、自分の意見・感情・具体的なエピソードも添える。</span></li>
+<li><span class="box"></span><span><strong>物語は一度に一つ。</strong>同時並行で訴求すると自分もお客様もぐちゃぐちゃになる。順番に分けて、途中でチラッと挟む程度にする。</span></li>
+<li><span class="box"></span><span><strong>ブランドの中の作家キャラクターを先に決める。</strong>性格・言葉遣い・お客様との距離感が決まってから、プライベートの見せ方や素材が決まる。</span></li>
+</ul>
+</section>
+
+<footer>
+売上別添削会まとめ｜2026.12.12（土）開催分<br>
+RMC（Rebel Muses Craft）しほ担当クラス
+</footer>
+
+</body>
+</html>
